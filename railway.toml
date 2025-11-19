@@ -1,0 +1,9 @@
+[build]
+dockerfile = "Dockerfile"
+
+[deploy]
+startCommand = "./start.sh"
+
+[[services]]
+name = "celery-worker"
+startCommand = "./worker.sh"

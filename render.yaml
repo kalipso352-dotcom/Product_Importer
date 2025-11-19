@@ -3,7 +3,7 @@ services:
     type: web
     env: python
     plan: free
-    buildCommand: "./build.sh"
+    buildCommand: "./start.sh"
     startCommand: "gunicorn config.wsgi:application --preload"
     envVars:
       - key: DATABASE_URL
@@ -24,7 +24,7 @@ services:
     type: worker
     env: python
     plan: free
-    buildCommand: "./build.sh"
+    buildCommand: "./start.sh"
     startCommand: "celery -A config worker --pool=solo -l info"
     envVars:
       - key: DATABASE_URL
